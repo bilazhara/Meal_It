@@ -22,15 +22,17 @@ Base URL lokal: `http://localhost:3000`
 - Format sukses: objek JSON sesuai resource (`{ "menus": [...], "total": 2 }`, `{ "menu": {...} }`), atau `204 No Content` untuk delete.
 - Status code yang dipakai: `200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, `500`.
 
-## Mapping error Prisma (`src/lib/api.ts`)
+## Mapping error Prisma/PostgreSQL (`src/lib/api.ts`)
 
-| Kode Prisma | HTTP | `code` | Arti |
-|---|---|---|---|
-| `P2002` | 409 | `DUPLICATE` | Melanggar unique constraint |
-| `P2025` | 404 | `NOT_FOUND` | Record tidak ditemukan |
-| `P2003` | 409 | `RELATION_CONFLICT` | Masih direferensikan data lain |
-| `P2000` | 400 | `VALIDATION_ERROR` | Nilai terlalu panjang |
-| lainnya | 500 | `INTERNAL_SERVER_ERROR` | Error server (detail tidak dibocorkan) |
+Prisma 7 dengan `@prisma/adapter-pg` dapat melempar `DriverAdapterError` yang membawa SQLSTATE PostgreSQL pada `cause.originalCode`. Karena itu `handleRouteError` memetakan kode Prisma sekaligus SQLSTATE berikut:
+
+| Kode Prisma | SQLSTATE PostgreSQL | HTTP | `code` | Arti |
+|---|---|---|---|---|
+| `P2002` | `23505` (unique_violation) | 409 | `DUPLICATE` | Melanggar unique constraint |
+| `P2025` | — | 404 | `NOT_FOUND` | Record tidak ditemukan |
+| `P2003` | `23001` (restrict_violation), `23503` (foreign_key_violation) | 409 | `RELATION_CONFLICT` | Masih direferensikan data lain |
+| `P2000` | `22001` (string_data_right_truncation) | 400 | `VALIDATION_ERROR` | Nilai terlalu panjang |
+| lainnya | lainnya | 500 | `INTERNAL_SERVER_ERROR` | Error server (detail tidak dibocorkan) |
 
 ---
 

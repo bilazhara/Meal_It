@@ -7,7 +7,7 @@
 **Stack:** Next.js 16 (App Router, TypeScript), Prisma 7 + PostgreSQL (Neon), Auth.js (NextAuth v5), Cloudinary, Zod, Vercel
 **Tanggal laporan:** 25 Desember 2026
 
-> Catatan: ganti bagian bertanda `[...]` dengan nama, NIM, link repo fork/deployment milik sendiri, dan tempel screenshot bukti sebelum dikonversi ke PDF.
+> **Versi final PDF:** [`docs/laporan-tahap-4.pdf`](./laporan-tahap-4.pdf) (17 halaman, cover Kelompok MENE Y, seluruh pengujian memakai hasil nyata). Dokumen Markdown ini adalah sumber isi; bagian screenshot pada draft digantikan gambar respons aktual di PDF final.
 
 ---
 
@@ -154,7 +154,7 @@ Implementasi:
 ```
 
 Kode status: `200`, `201`, `204`, `400`, `401`, `403`, `404`, `409`, `500`.
-Mapping error Prisma: `P2002 → 409 DUPLICATE`, `P2025 → 404 NOT_FOUND`, `P2003 → 409 RELATION_CONFLICT`, `P2000 → 400 VALIDATION_ERROR`, lainnya `500 INTERNAL_SERVER_ERROR`.
+Mapping error Prisma/PostgreSQL: `P2002`/`23505 → 409 DUPLICATE`, `P2025 → 404 NOT_FOUND`, `P2003`/`23001`/`23503 → 409 RELATION_CONFLICT`, `P2000`/`22001 → 400 VALIDATION_ERROR`, lainnya `500 INTERNAL_SERVER_ERROR`. Pemetaan SQLSTATE ini diperlukan karena Prisma 7 dengan `@prisma/adapter-pg` dapat melempar `DriverAdapterError` alih-alih `PrismaClientKnownRequestError`.
 
 **Screenshot bukti:**
 > `[Tempel screenshot struktur folder src/app/api/menus dan/atau respons Postman]`
