@@ -2,6 +2,7 @@
 
 **Nama Proyek:** Meal-It — Aplikasi Meal Planner & Marketplace Makanan Sehat
 **Repo:** https://github.com/nabssku/Meal_It
+**Repo hasil kerja (fork):** https://github.com/bilazhara/Meal_It
 **Deployment:** https://meal-it-mu.vercel.app
 **Stack:** Next.js 16 (App Router, TypeScript), Prisma 7 + PostgreSQL (Neon), Auth.js (NextAuth v5), Cloudinary, Zod, Vercel
 **Tanggal laporan:** 25 Desember 2026
@@ -312,9 +313,13 @@ npm run test:api
 
 ## 7. Link & Identitas (isi sebelum dikumpulkan)
 
-- Nama: `[...]`
-- NIM: `[...]`
-- Link repo hasil kerja (fork): `[...]`
-- Link deployment: `[...]`
-- Link ERD (dbdiagram.io): `[...]`
-- Link Postman collection: `[...]`
+- Nama: `[ISI NAMA LENGKAP]`
+- NIM: `[ISI NIM]`
+- Kelas: `[ISI KELAS]` (opsional)
+- Link repo hasil kerja (fork): https://github.com/bilazhara/Meal_It
+- Link deployment: https://meal-it-mu.vercel.app
+- Link ERD (Mermaid di GitHub): https://github.com/bilazhara/Meal_It/blob/main/docs/erd/ERD.md
+- Link ERD (DBML / dbdiagram.io): https://github.com/bilazhara/Meal_It/blob/main/docs/erd/mealit.dbml
+- Link Postman collection: https://github.com/bilazhara/Meal_It/blob/main/docs/postman/MealIt-Stage4.postman_collection.json
+- Link dokumentasi API: https://github.com/bilazhara/Meal_It/blob/main/docs/API.md
+- Link panduan testing: https://github.com/bilazhara/Meal_It/blob/main/docs/API_TESTING.md
