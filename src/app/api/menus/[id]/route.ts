@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { cleanupUnusedImages } from "@/lib/storage";
 import {
   handleRouteError,
   jsonForbidden,
@@ -84,7 +85,7 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
 
     const existing = await prisma.menu.findUnique({
       where: { id },
-      select: { id: true, vendor: { select: { userId: true } } },
+      select: { id: true, image: true, vendor: { select: { userId: true } } },
     });
 
     if (!existing) {
@@ -99,6 +100,7 @@ export async function PATCH(req: NextRequest, { params }: RouteContext) {
       data: parsed.data,
       include: { vendor: { select: vendorSummarySelect } },
     });
+    await cleanupUnusedImages([existing.image], [existing.vendor.userId, session.user.id]);
 
     return NextResponse.json({ menu });
   } catch (error) {
@@ -127,7 +129,7 @@ export async function DELETE(_req: NextRequest, { params }: RouteContext) {
 
     const existing = await prisma.menu.findUnique({
       where: { id },
-      select: { id: true, vendor: { select: { userId: true } } },
+      select: { id: true, image: true, vendor: { select: { userId: true } } },
     });
 
     if (!existing) {
@@ -138,6 +140,7 @@ export async function DELETE(_req: NextRequest, { params }: RouteContext) {
     }
 
     await prisma.menu.delete({ where: { id } });
+    await cleanupUnusedImages([existing.image], [existing.vendor.userId, session.user.id]);
 
     return new NextResponse(null, { status: 204 });
   } catch (error) {

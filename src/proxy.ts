@@ -12,7 +12,6 @@ export default async function middleware(request: NextRequest) {
   // 1. Handle CORS Preflight (OPTIONS) requests
   if (request.method === "OPTIONS" && pathname.startsWith("/api")) {
     const response = new NextResponse(null, { status: 204 });
-    response.headers.set("Access-Control-Allow-Credentials", "true");
     response.headers.set("Access-Control-Allow-Origin", "*");
     response.headers.set("Access-Control-Allow-Methods", "GET,OPTIONS,PATCH,DELETE,POST,PUT");
     response.headers.set("Access-Control-Allow-Headers", "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization");
@@ -31,7 +30,6 @@ export default async function middleware(request: NextRequest) {
   const response = authResponse instanceof Response ? authResponse : NextResponse.next();
   
   if (pathname.startsWith("/api")) {
-    response.headers.set("Access-Control-Allow-Credentials", "true");
     response.headers.set("Access-Control-Allow-Origin", "*");
     response.headers.set("Access-Control-Allow-Methods", "GET,OPTIONS,PATCH,DELETE,POST,PUT");
     response.headers.set("Access-Control-Allow-Headers", "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization");

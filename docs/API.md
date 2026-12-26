@@ -164,9 +164,11 @@ Butuh login role `vendor` (hanya menu miliknya) atau `admin`.
 | `POST /api/reviews` | user | Buat/ubah review (upsert) + recalculate rating vendor | 200/201, 400, 401 |
 | `GET /api/orders/[id]/track` | pemilik order/vendor | Tracking order | 200, 401, 404 |
 | `GET /api/vendor/profile`, `GET /api/vendor/id` | vendor | Profil / id vendor milik user login | 200, 401, 404 |
-| `GET /api/vendor/ads?vendorId=` | publik | List iklan vendor | 200, 400, 500 |
+| `GET /api/vendor/ads?vendorId=` | vendor pemilik / admin | List iklan vendor | 200, 400, 401, 403, 500 |
 | `GET /api/user/profile-status` | user | Cek kelengkapan profil | 200, 401 |
-| `POST /api/upload` | publik | Upload gambar ke Cloudinary | 200, 400, 500 |
+| `POST /api/upload` | vendor / admin | Upload gambar JPG/PNG/WebP maks. 4 MB (multipart: `file`, `category` = `menu`, `logo`, `banner`, `ad`) | 201, 400, 401, 403, 413, 415, 503 |
+| `DELETE /api/upload` | pemilik file / admin | Hapus file `{ "url": "..." }` yang tidak dipakai data | 204, 400, 401, 403, 409 |
+| `GET /api/files/[...key]` | publik | File dari penyimpanan lokal (development) | 200, 404 |
 | `POST /api/ai-chat` | user | Chat AI meal planner | 200, 401, 500 |
 | `POST /api/webhook/borderpay` | token webhook | Webhook pembayaran BorderPay | 200, 400, 401, 404, 500 |
-| `GET /api/setup-admin` | — | Endpoint sementara buat admin (sebaiknya dihapus) | 200, 500 |
+| `POST /api/setup-admin` | header `x-setup-secret` | Buat admin pertama; mati bila `SETUP_ADMIN_SECRET` tidak diset | 201, 400, 404, 409 |
