@@ -7,8 +7,9 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test tests/menu-validation.test.mjs",
-    "test:api": "node --test tests/api-smoke.mjs"
+    "test": "node --test tests/menu-validation.test.mjs tests/upload-validation.test.mjs tests/access-policy.test.mjs",
+    "test:api": "node --test tests/api-smoke.mjs",
+    "test:security": "node --test tests/security-smoke.mjs"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.2",

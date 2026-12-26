@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
+import { AuthorizationError } from "@/lib/session-guard";
 
 /**
  * Helper respons API yang seragam untuk seluruh route handler REST.
@@ -102,6 +103,10 @@ function resolveDatabaseErrorCode(error: unknown): string | null {
  * - error lain                          -> 500 Internal Server Error
  */
 export function handleRouteError(error: unknown) {
+  if (error instanceof AuthorizationError) {
+    return error.status === 401 ? jsonUnauthorized(error.message) : jsonForbidden(error.message);
+  }
+
   const dbCode = resolveDatabaseErrorCode(error);
 
   if (dbCode === "P2002") {

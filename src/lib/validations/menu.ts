@@ -16,6 +16,16 @@ const optionalText = (max: number) =>
     .nullable()
     .optional();
 
+/** Hanya http(s) atau path internal; menolak javascript:, data:, dan //host. */
+export function isSafeUrl(value: string) {
+  if (/^\/(?![/\\])/.test(value)) return true;
+  try {
+    return ["http:", "https:"].includes(new URL(value).protocol);
+  } catch {
+    return false;
+  }
+}
+
 const nonNegativeInt = (label: string) =>
   z.coerce
     .number()
@@ -34,7 +44,7 @@ const menuFields = {
   protein: nonNegativeInt("Protein"),
   fat: nonNegativeInt("Lemak").nullable().optional(),
   carbs: nonNegativeInt("Karbohidrat").nullable().optional(),
-  image: optionalText(500),
+  image: optionalText(500).refine((v) => !v || isSafeUrl(v), "URL gambar tidak valid."),
   tags: z
     .array(z.string().trim().min(1, "Tag tidak boleh kosong.").max(40))
     .max(20, "Maksimal 20 tag."),
